@@ -193,11 +193,13 @@ textarea.input { resize: none; line-height: 1.55; display: block; }
 .cover.article::after, .cover.podcast::after, .cover.video::after { display: none; }
 .cover.article .cover-label, .cover.podcast .cover-label, .cover.video .cover-label { padding: 9% 9% 8%; }
 .cover.article .cover-title, .cover.podcast .cover-title, .cover.video .cover-title { -webkit-line-clamp: 3; }
+/* 책과 섞여 좁은 칸에 놓인 가로 표지(홈 · 찾기): 세 줄 제목과 글쓴이가 다 들어가지 않아 셋째 줄이 반쯤 잘린다 → 두 줄까지만 */
+.grid.tiles:not(.article):not(.podcast):not(.video) .cover:is(.article, .podcast, .video) .cover-title { -webkit-line-clamp: 2; }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .cover.has-img img { opacity: 1; }
 .cover-label { position: absolute; inset: 0; padding: 12% 10% 10% 13%; display: flex; flex-direction: column; gap: 6px; }
 .cover-title { font: 700 13.5px/1.25 var(--sans); letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
-.cover-author { margin-top: auto; font-size: 10.5px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cover-author { margin-top: auto; margin-right: 14px; font-size: 10.5px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cover-kind { position: absolute; right: 5px; bottom: 5px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 6px; background: rgba(0, 0, 0, .34); color: #fff; }
 .cover.mini, .cover.small { aspect-ratio: 3 / 4; border-radius: 4px; box-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
 .cover.mini { width: 22px; }
@@ -760,8 +762,8 @@ body.shelf-dragging .cv-typebody > .cv-rows:empty { min-height: 34px; border-rad
 .cv-cardrow .ic { position: absolute; right: 7px; top: 11px; }
 .cv-cardrow-text { font-size: 14px; line-height: 1.5; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .cv-cardrow-note { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cv-cardrow.placed { opacity: .55; cursor: pointer; }
-.cv-placed { position: absolute; right: 7px; top: 9px; font-size: 11px; font-weight: 650; color: var(--accent-ink); background: var(--accent-soft); padding: 1px 7px; border-radius: 8px; }
+.cv-cardrow.placed { opacity: .55; cursor: pointer; padding-right: 12px; }
+.cv-placed { align-self: flex-start; margin-top: 1px; font-size: 11px; font-weight: 650; color: var(--accent-ink); background: var(--accent-soft); padding: 1px 7px; border-radius: 8px; }
 .cv-ghost { position: fixed; z-index: 950; pointer-events: none; opacity: .92; box-shadow: var(--shadow-big); transform: rotate(-2deg); }
 body.cv-dragging-card { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .cv { position: relative; overflow: hidden; outline: 0; cursor: grab; touch-action: none; background-color: var(--bg); background-image: radial-gradient(circle, var(--line-2) 1px, transparent 1.2px); background-size: 24px 24px; }
@@ -792,7 +794,8 @@ body.cv-dragging-card { cursor: grabbing; user-select: none; -webkit-user-select
 .cv-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: hsl(var(--hue, 40) 45% 52%); }
 .cv-text { font-size: 14.5px; line-height: 1.52; display: -webkit-box; -webkit-line-clamp: 9; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .cv-note { display: flex; gap: 5px; margin-top: 7px; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
-.cv-note .ic { margin-top: 2px; }
+.cv-note .ic { margin-top: 2px; flex: none; }
+.cv-note-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .cv-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; font-size: 11.5px; color: var(--ink-3); }
 .cv-memo-text { font-size: 15px; line-height: 1.5; min-height: 1.5em; white-space: pre-wrap; overflow-wrap: anywhere; outline: 0; color: var(--accent-ink); }
 .cv-node.editing { cursor: text; }
@@ -878,7 +881,7 @@ body.cv-dragging-card { cursor: grabbing; user-select: none; -webkit-user-select
   body { overflow: auto; }
   #app { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .side { flex-direction: row; align-items: center; gap: 8px; padding: 8px 10px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
-  .brand { padding: 0 6px; } .brand-sub, .nav-head, .nav-label, .nav-count, .sync-chip span { display: none; }
+  .brand { padding: 0 6px; flex: none; } .brand-sub, .nav-head, .nav-label, .nav-count, .sync-chip span { display: none; }
   .side-search { width: 130px; margin: 0; flex: none; }
   .side-nav { flex-direction: row; overflow: visible; flex: none; }
   .nav-item { padding: 8px; }
@@ -888,9 +891,11 @@ body.cv-dragging-card { cursor: grabbing; user-select: none; -webkit-user-select
   .hero-main { padding: 22px; gap: 18px; }
   .ring { width: 92px; height: 92px; } .ring b { font-size: 28px; }
   .hero-preview { border-left: 0; border-top: 1px solid var(--line); padding: 18px 22px; }
-  .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .stat { grid-column: span 2; padding: 13px 14px; gap: 10px; }
+  .stat:nth-child(n + 4) { grid-column: span 3; border-top: 1px solid var(--line); }
   .stat:nth-child(4) { border-left: 0; }
-  .stat:nth-child(n + 4) { border-top: 1px solid var(--line); }
+  .stat b { white-space: nowrap; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .start-steps { grid-template-columns: 1fr; }
   .src-head { flex-direction: column; align-items: flex-start; }
@@ -1003,7 +1008,7 @@ body.cv-dragging-card { cursor: grabbing; user-select: none; -webkit-user-select
 #app.side-mini .nav-item .badge { position: absolute; top: 0; right: 0; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; }   /* 단추 안쪽에 둔다 — 밖으로 나가면 잘린다 */
 #app.side-mini .nav-item .badge.done { min-width: 14px; width: 14px; height: 14px; }
 #app.side-mini .sync-chip { margin: 6px 0 0; padding: 8px; justify-content: center; }
-@media (max-width: 860px) { .side-toggle { display: none; } .side-top { display: contents; } }
+@media (max-width: 860px) { .side-toggle { display: none; } .side-top { display: contents; } .side-top .brand { flex: none; } }   /* 이름이 검색 칸에 눌려 한 글자만 남지 않게 */
 /* 캔버스: 꺼내기 칸 접기 · 좁을 때는 단추의 글을 감춘다 */
 .canvas-view.panel-shut { grid-template-columns: minmax(0, 1fr); }
 .canvas-view.panel-shut .cv-panel { display: none; }

@@ -8062,7 +8062,7 @@
               t.addEventListener('click', (e) => { if (editMode && !t.isContentEditable) { e.stopPropagation(); editNode(el, t, n.hl, e); } });
               el.appendChild(t);
             } else el.appendChild(h('div.cv-text.serif', hl.note || ''));
-            if (hl.note && hl.text) el.appendChild(h('div.cv-note', icon('note', 12), hl.note));
+            if (hl.note && hl.text) el.appendChild(h('div.cv-note', icon('note', 12), h('span.cv-note-text', hl.note)));
             if ((hl.tags || []).length) el.appendChild(h('div.cv-tags', hl.tags.slice(0, 4).map((t) => h('span', '#' + t))));
           } else { el.classList.add('gone'); el.appendChild(h('div.cv-text', TR('지워진 카드'))); }
         } else el.appendChild(h('div.cv-memo-text', n.text || TR('메모')));
