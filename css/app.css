@@ -326,6 +326,7 @@ textarea.input { resize: none; line-height: 1.55; display: block; }
 .dl-meta { font-size: 13px; color: var(--ink-3); }
 .dl-ok { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
 .dl-ok .ic { color: var(--accent-ink); }
+.steps.lit { outline: 2px solid var(--accent, #6b4f00); outline-offset: 8px; border-radius: 10px; transition: outline-color .3s; }
 .steps-head { margin-top: 22px; font-size: 15px; }
 .steps { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 9px; color: var(--ink-2); line-height: 1.6; }
 .steps li::marker { color: var(--ink-3); font-weight: 600; }

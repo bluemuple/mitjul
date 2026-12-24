@@ -523,14 +523,22 @@
         ext.appendChild(h('p.dl-row', h('span.dl-ok', icon('check', 15), '이 브라우저에 설치되어 있습니다'), h('span.dl-meta', 'v' + A.ext.runtime.getManifest().version),
           site ? h('a.linkish', { href: site + '#/install', target: '_blank', rel: 'noopener' }, '최신 버전 확인') : null));
       } else {
-        ext.appendChild(h('p.dl-row', h('a#ext-download.btn.primary.big', { href: 'download/mitjul-extension.zip', download: 'mitjul-extension.zip' }, icon('down', 16), '확장 프로그램 내려받기'), ver));
+        // 누르면 내려받기가 시작되고, 바로 아래의 설치 순서를 눈에 띄게 해 준다 (받은 다음에 무엇을 할지 헤매지 않게)
+        const guide = () => {
+          const steps = main.querySelector('#install-steps');
+          if (!steps) return;
+          steps.classList.add('lit');
+          steps.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          toast('내려받기를 시작했습니다 — 아래 순서대로 크롬에 설치하세요', { ms: 6000 });
+        };
+        ext.appendChild(h('p.dl-row', h('a#ext-download.btn.primary.big', { href: 'download/mitjul-extension.zip', download: 'mitjul-extension.zip', onclick: guide }, icon('down', 16), '확장 프로그램 내려받기'), ver));
         // 올려 둔 묶음의 버전 · 날짜 · 크기 (이 컴퓨터에서 띄운 개발용 서버에는 없다 → 조용히 넘어간다)
         fetch('download/version.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((v) => {
           if (v && typeof v.version === 'string') ver.textContent = 'v' + v.version + (v.date ? ' · ' + String(v.date) : '') + (v.bytes ? ' · ' + (Number(v.bytes) / 1048576).toFixed(1) + ' MB' : '');
         }).catch(() => {});
       }
       ext.appendChild(h('h3.steps-head', '크롬에 설치하는 법'));
-      ext.appendChild(h('ol.steps',
+      ext.appendChild(h('ol#install-steps.steps',
         step('내려받은 ', h('b', 'mitjul-extension.zip'), ' 을 더블클릭해 압축을 풉니다. ', h('b', 'mitjul-extension'), ' 폴더가 생깁니다. 이 폴더를 지우면 확장 프로그램도 사라지니, 문서 폴더처럼 계속 둘 곳으로 옮겨 두세요.'),
         step('크롬 주소창에 ', h('code', 'chrome://extensions'), ' 를 넣고 Enter 를 누릅니다. ', copy('chrome://extensions'), h('span.step-note', ' (엣지는 edge://extensions · 웨일은 whale://extensions)')),
         step('오른쪽 위의 ', h('b', '개발자 모드'), ' 스위치를 켭니다.'),
