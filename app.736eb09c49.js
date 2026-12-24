@@ -3425,7 +3425,7 @@
     saverUrl() {
       try { return A.ext && A.ext.runtime.getManifest().permissions.includes('downloads') ? A.ext.runtime.getURL('saver/options.html') : ''; } catch (e) { return ''; }
     },
-    version: '1.2.0',
+    version: '1.2.1',
   });
 
   // ── 길 찾기 ──
