@@ -13,6 +13,7 @@
 </head>
 <body class="page">
 <main class="page-doc">
+<div data-lang="ko">
 <a class="brand" href="./"><span class="brand-mark">밑줄</span><span class="brand-sub">Mitjul</span></a>
 <h1>개인정보 안내</h1>
 <p class="lead">밑줄은 책·글·팟캐스트·영상에서 밑줄 친 문장을 모아 두고 잊을 만할 때 다시 보여 주는 서비스입니다. 무엇이 어디에 저장되는지 숨김없이 적어 둡니다.</p>
@@ -59,8 +60,58 @@
 <p id="contact">이 서비스를 알려 준 운영자에게 문의해 주세요.</p>
 
 <p class="page-foot"><a class="linkish" href="./">← 밑줄로 돌아가기</a></p>
+</div>
+<div data-lang="en" lang="en" hidden>
+<a class="brand" href="./"><span class="brand-mark">Mitjul</span></a>
+<h1>Privacy</h1>
+<p class="lead">Mitjul collects the passages you highlight in books, articles, podcasts and videos, and shows them to you again just before you would forget them. This page says plainly what is stored, and where.</p>
+
+<h2>If you use it without an account</h2>
+<p>Everything stays on the device you are using (the browser, the extension or the iPhone app). Nothing is sent to a server.</p>
+
+<h2>What is stored on the server once you sign up and log in</h2>
+<ul>
+<li><b>Your account</b> — your e-mail address and password. The password is kept only in a scrambled form (a hash) that nobody can read, the operator included.</li>
+<li><b>What you collect</b> — highlighted passages, notes, tags, the titles and addresses of books, articles and videos, quizzes, review history, canvases, links between cards, and app settings.</li>
+<li><b>Audio</b> — the MP3 files of the podcast and video clips you saved.</li>
+</ul>
+<p>These are stored so that you see the same things on your iPhone and on other computers. They are not used for anything else.</p>
+
+<h2>Who can see it</h2>
+<ul>
+<li>Other members cannot see what is yours. A server rule (row-level security) lets each signed-in person read and write only their own data.</li>
+<li>What is stored is not end-to-end encrypted. As with most online services, the person who runs this service can reach the stored data from the server's admin screen. It is safer not to write down anything that must never be seen by others.</li>
+<li>The server is run by <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a>. Data is kept on Supabase servers in the region the operator chose.</li>
+<li>Book covers and article pictures are not stored; they are loaded each time from the site the book or article came from (Amazon, a newspaper and so on). That site can therefore see your internet address (IP) and when the picture was loaded, just as with a picture on any web page. Your account and the contents of your cards are not sent.</li>
+</ul>
+
+<h2>What it does not do</h2>
+<ul>
+<li>No advertising, and no trackers or analytics that follow what you visit.</li>
+<li>Your content is not sold or handed to anyone.</li>
+<li>The extension does not read your passwords or sign-in details for Amazon, YouTube or any other site. Kindle highlights are read by your own browser from the Amazon page you are signed in to.</li>
+<li>The extension saves only what you highlight or save with its buttons. It does not collect a list of the sites you visit.</li>
+</ul>
+
+<h2>Deleting</h2>
+<ul>
+<li><b>One card or one book</b> — deleting it in the app also deletes its content on the server (only an empty marker remains, to tell your other devices it was deleted).</li>
+<li><b>The whole account</b> — Settings › Account › Manage account › <b>Delete account</b>. Your cards, history, audio and the account itself are removed from the server at once and cannot be restored.</li>
+<li><b>What is on this device</b> — Settings › Data on this device › Erase everything.</li>
+<li>Before deleting, you can download your data as a file from the <b>Import · Export</b> screen.</li>
+</ul>
+
+<h2>E-mail</h2>
+<p>E-mail is sent only to confirm sign-up and to reset a password. No newsletters or advertising.</p>
+
+<h2>Contact</h2>
+<p id="contact-en">Please ask the operator who told you about this service.</p>
+
+<p class="page-foot"><a class="linkish" href="./">← Back to Mitjul</a></p>
+</div>
 </main>
 <script src="config.js"></script>
+<script src="lib/i18n.js"></script>
 <script src="js/privacy.js"></script>
 </body>
 </html>
