@@ -454,6 +454,8 @@ body.shelf-dragging .btn[data-shelf-drop="trash"] { opacity: 1 !important; borde
 .dl-ok .ic { color: var(--accent-ink); }
 .steps.lit { outline: 2px solid var(--accent, #6b4f00); outline-offset: 8px; border-radius: 10px; transition: outline-color .3s; }
 .steps-head { margin-top: 22px; font-size: 15px; display: flex; align-items: center; gap: 4px; }
+#install-br { margin-top: 20px; }   /* 설치 순서를 볼 브라우저 (크롬 · 엣지) — 바로 아래의 순서와 한 묶음으로 보이게 */
+#install-br + .steps-head { margin-top: 10px; }
 .steps { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 9px; color: var(--ink-2); line-height: 1.6; }
 .steps li::marker { color: var(--ink-3); font-weight: 600; }
 .steps b { color: var(--ink); }

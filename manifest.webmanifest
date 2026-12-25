@@ -1,0 +1,14 @@
+{
+  "name": "밑줄 · Mitjul",
+  "short_name": "Mitjul",
+  "description": "밑줄 친 문장을 모아, 잊을 만할 때 다시 보여 줍니다 · Collect your highlights and see them again before you forget.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f4",
+  "theme_color": "#f2f5f4",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
