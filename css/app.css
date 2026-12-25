@@ -752,8 +752,19 @@ body.shelf-dragging .cv-typebody > .cv-rows:empty { min-height: 34px; border-rad
 .cv-open span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cv-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px 2px 14px; }
 .cv-list-empty { padding: 20px 8px; text-align: center; font-size: 13.5px; color: var(--ink-3); }
-.cv-srcrow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border-radius: 10px; text-align: left; color: var(--ink-3); -webkit-user-drag: none; }
+.cv-unit { border-radius: 10px; }
+.cv-srcrow { display: flex; align-items: center; gap: 2px; width: 100%; border-radius: 10px; color: var(--ink-3); -webkit-user-drag: none; }
 .cv-srcrow:hover { background: var(--line); }
+.cv-srcrow-hit { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 7px 2px 7px 8px; border-radius: 10px; text-align: left; color: inherit; -webkit-user-drag: none; }
+.cv-srcrow-x { flex: none; width: 30px; height: 30px; margin-right: 3px; display: grid; place-items: center; border-radius: 8px; color: var(--ink-3); }
+.cv-srcrow-x:hover { background: var(--line-2); color: var(--ink); }
+/* 펼친 책 · 글: 그 줄은 굴려도 종류 줄 바로 아래에 붙어 있고(어느 책의 카드인지 · 접는 단추), 카드는 그 아래에 들여서 놓인다 */
+.cv-unit.open > .cv-srcrow { position: sticky; top: 30px; z-index: 1; background: var(--raise); box-shadow: 0 1px 0 var(--line); border-radius: 10px 10px 0 0; }
+.cv-unit.open > .cv-srcrow:hover { background: color-mix(in srgb, var(--line) 70%, var(--raise)); }
+.cv-list.flat .cv-unit.open > .cv-srcrow { top: -2px; }
+.cv-unit.open > .cv-srcrow .cv-srcrow-x { color: var(--accent-ink); }
+.cv-cards { display: flex; flex-direction: column; gap: 6px; margin: 0 0 6px 13px; padding: 7px 2px 4px 9px; border-left: 2px solid var(--line); }
+.cv-cards .cv-list-empty { padding: 8px; text-align: left; }
 .cv-srcrow-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .cv-srcrow-title { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cv-srcrow-sub { font-size: 12px; }
@@ -1026,6 +1037,13 @@ body.cv-dragging-card { cursor: grabbing; user-select: none; -webkit-user-select
 .viewseg-b:hover { color: var(--ink); }
 .viewseg-b.on { background: var(--card); color: var(--ink); font-weight: 620; box-shadow: 0 1px 2px rgba(16, 40, 34, .08); }
 .lib-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; margin-bottom: 2px; }
+/* 종류 탭 줄: 탭 오른쪽에 거르기 단추들 — 좁으면 아래로 넘어간다 */
+.lib-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; container-type: inline-size; }
+.lib-bar .lib-foldall { gap: 5px; }
+@container (max-width: 1000px) { .lib-bar.tight .lib-foldall { padding: 0 7px; } .lib-bar.tight .lib-foldall span { display: none; } }
+.lib-bar > .seg { flex-wrap: wrap; margin-bottom: 0; max-width: 100%; }
+.lib-bar > .lib-filters { display: contents; }   /* 단추 하나하나가 탭 줄에 이어 놓인다 — 자리가 모자란 것만 아래로 넘어간다 */
+.cap-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .chip-toggle { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .chip-toggle:hover { background: var(--hover); color: var(--ink); }
 .chip-toggle.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
